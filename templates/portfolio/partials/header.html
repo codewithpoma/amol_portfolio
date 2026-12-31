@@ -1,0 +1,19 @@
+{% load static %}{% url 'home' as home_url %}
+<header class="site-header">
+  <div class="progress" aria-hidden="true"><div class="progress-bar"></div></div>
+  <div class="container header-row">
+    <a class="brand" href="{{ home_url }}">{{ site.name }}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {% for id, label in site.nav %}
+        <li><a href="{{ home_url }}#{{ id }}" data-section="{{ id }}">{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="button button-small" href="{% static 'docs/Amol_Pomaji_Resume.pdf' %}" download="Amol_Pomaji_Resume.pdf">Resume</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>

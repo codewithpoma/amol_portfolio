@@ -21,3 +21,8 @@ staticfiles/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example

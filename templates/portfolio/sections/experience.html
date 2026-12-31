@@ -1,0 +1,19 @@
+<section id="experience" class="section">
+  <div class="container split">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      {% for job in experience %}
+      <li>
+        <p class="period">{{ job.start }} to {{ job.end }}</p>
+        <h3>{{ job.title }}</h3>
+        <p class="meta">{{ job.company }}, {{ job.location }}</p>
+        <p>{{ job.summary }}</p>
+        <ul class="bullets">
+          {% for highlight in job.highlights %}<li>{{ highlight }}</li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+<section id="projects" class="section section-tint">
+  <div class="container">
+    <div class="section-head">
+      <h2>Projects</h2>
+      {# Shown by script.js, because filtering needs JavaScript. #}
+      <div class="filters" role="group" aria-label="Filter projects" hidden>
+        {% for key, label in project_filters %}
+        <button type="button" data-filter="{{ key }}" aria-pressed="{{ forloop.first|yesno:'true,false' }}">{{ label }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="project-group">
+      {% for project in featured_projects %}
+      <article class="project" data-category="{{ project.category }}">
+        <div>
+          <p class="meta">{{ project.kind }}</p>
+          <h3><a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a></h3>
+          <p>{{ project.summary }}</p>
+          {% include "portfolio/partials/tags.html" with items=project.stack label="Technology" %}
+        </div>
+        <div>
+          <ul class="bullets">
+            {% for feature in project.features %}<li>{{ feature }}</li>
+            {% endfor %}
+          </ul>
+          <p class="project-links">
+            <a href="{% url 'project_detail' project.slug %}">Project details<span class="visually-hidden">: {{ project.title }}</span></a>
+            {% if project.github_url %}<a href="{{ project.github_url }}">Source on GitHub</a>{% endif %}
+            {% if project.demo_url %}<a href="{{ project.demo_url }}">Live demo</a>{% endif %}
+          </p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="project-group">
+      <h3 class="group-title">Low-code projects</h3>
+      <div class="other-projects">
+        {% for project in other_projects %}
+        <article data-category="{{ project.category }}">
+          <p class="meta">{{ project.kind }}</p>
+          <h4>{{ project.title }}</h4>
+          <p>{{ project.summary }}</p>
+          {% include "portfolio/partials/tags.html" with items=project.stack label="Technology" %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

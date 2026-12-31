@@ -1,0 +1,13 @@
+<section id="skills" class="section">
+  <div class="container split">
+    <h2>Technical skills</h2>
+    <dl class="ledger">
+      {% for category, items in skills %}
+      <div>
+        <dt>{{ category }}</dt>
+        <dd>{% include "portfolio/partials/tags.html" %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>

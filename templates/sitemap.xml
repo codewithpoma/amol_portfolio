@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ site.url }}{% url 'home' %}</loc></url>
+  {% for project in projects %}<url><loc>{{ site.url }}{% url 'project_detail' project.slug %}</loc></url>
+  {% endfor %}
+</urlset>

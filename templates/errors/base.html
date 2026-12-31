@@ -1,0 +1,22 @@
+{% load static %}<!DOCTYPE html>
+{# Django renders 500.html without a request, so this page uses no site context. #}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex">
+    <title>{% block title %}{% endblock %} | Amol Pomaji</title>
+    <link rel="icon" href="{% static 'image/favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/theme.js' %}"></script>
+  </head>
+  <body>
+    <main class="container error-page">
+      <p class="meta">{% block code %}{% endblock %}</p>
+      <h1>{% block heading %}{% endblock %}</h1>
+      <p class="lead">{% block text %}{% endblock %}</p>
+      <p><a class="button" href="/">Go to the home page</a></p>
+    </main>
+  </body>
+</html>
