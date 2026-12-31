@@ -1,0 +1,19 @@
+<section id="services" class="section">
+  <div class="container split">
+    <div>
+      <h2>Services</h2>
+      <p class="section-note">For startups and businesses that need backend work done well.</p>
+    </div>
+    <div>
+      <dl class="services">
+        {% for name, description in services %}
+        <div>
+          <dt>{{ name }}</dt>
+          <dd>{{ description }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+      <a class="button" href="#contact">Discuss your project</a>
+    </div>
+  </div>
+</section>

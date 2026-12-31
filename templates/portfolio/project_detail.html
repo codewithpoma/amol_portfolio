@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+{% block og_title %}{{ project.title }} | {{ site.name }}{% endblock %}
+{% block og_description %}{{ project.summary }}{% endblock %}
+
+{% block content %}
+<article class="container detail">
+  <p><a href="{% url 'home' %}#projects">All projects</a></p>
+  <header class="detail-head">
+    <p class="meta">{{ project.kind }}</p>
+    <h1>{{ project.title }}</h1>
+    <p class="lead">{{ project.summary }}</p>
+    {% if project.github_url or project.demo_url %}
+    <div class="actions">
+      {% if project.demo_url %}<a class="button" href="{{ project.demo_url }}">Live demo</a>{% endif %}
+      {% if project.github_url %}<a class="button" href="{{ project.github_url }}">Source on GitHub</a>{% endif %}
+    </div>
+    {% endif %}
+  </header>
+
+  {% if project.diagram %}{% include project.diagram %}{% endif %}
+
+  <section class="split detail-section">
+    <h2>Background</h2>
+    <p class="prose">{{ project.context }}</p>
+  </section>
+  <section class="split detail-section">
+    <h2>Key features</h2>
+    <ul class="bullets">
+      {% for feature in project.features %}<li>{{ feature }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="split detail-section">
+    <h2>Engineering</h2>
+    <ul class="bullets">
+      {% for note in project.engineering %}<li>{{ note }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="split detail-section">
+    <h2>Technology</h2>
+    {% include "portfolio/partials/tags.html" with items=project.stack %}
+  </section>
+
+  <p class="detail-cta"><a class="button" href="{% url 'home' %}#contact">Discuss a similar project</a></p>
+</article>
+{% endblock %}

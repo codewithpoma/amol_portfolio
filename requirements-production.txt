@@ -1,0 +1,5 @@
+# Extra packages for a self-managed server. PythonAnywhere does not need gunicorn,
+# and psycopg is needed only when DB_ENGINE=postgresql.
+-r requirements.txt
+gunicorn==27.0.1
+psycopg[binary]==3.3.11

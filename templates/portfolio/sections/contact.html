@@ -1,0 +1,55 @@
+<section id="contact" class="section section-tint">
+  <div class="container contact-grid">
+    <div>
+      <h2>Let’s work together</h2>
+      <p class="lead">
+        Hiring for a Django role, or need a developer for your web application, API or
+        automation task? Tell me what you are working on. I usually reply within 24 hours.
+      </p>
+      <dl class="contact-details">
+        <div>
+          <dt>Email</dt>
+          <dd>
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+            <button class="copy-email" type="button" data-email="{{ site.email }}" aria-label="Copy email address" hidden>Copy</button>
+            <span class="copy-feedback" role="status"></span>
+          </dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd>{% for label, number in site.phones %}<a href="tel:{{ number }}">{{ label }}</a>{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>{{ site.location }}</dd>
+        </div>
+        <div>
+          <dt>Profiles</dt>
+          <dd><a href="{{ site.linkedin_url }}" rel="me">LinkedIn</a><br><a href="{{ site.github_url }}" rel="me">GitHub</a></dd>
+        </div>
+      </dl>
+    </div>
+
+    {# The fragment keeps the visitor at the form when it is shown again with errors. #}
+    <form id="contact-form" class="contact-form" method="post" action="{% url 'submit_contact' %}#contact">
+      {% csrf_token %}
+      {% for message in messages %}
+      <p class="notice notice-{{ message.tags }}" role="status">{{ message }}</p>
+      {% endfor %}
+      {% if form.errors %}
+      <div class="notice notice-error" role="alert">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% empty %}<p>Please correct the fields marked below.</p>{% endfor %}
+      </div>
+      {% endif %}
+      <div class="field-pair">
+        {% include "portfolio/partials/form_field.html" with field=form.name %}
+        {% include "portfolio/partials/form_field.html" with field=form.email %}
+      </div>
+      {% include "portfolio/partials/form_field.html" with field=form.subject %}
+      {% include "portfolio/partials/form_field.html" with field=form.message %}
+      <div class="trap" aria-hidden="true">{{ form.website.label_tag }}{{ form.website }}</div>
+      {{ form.rendered_at }}
+      <button class="button" type="submit">Send message</button>
+    </form>
+  </div>
+</section>

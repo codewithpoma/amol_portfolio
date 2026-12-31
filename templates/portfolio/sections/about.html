@@ -1,0 +1,32 @@
+{% load static %}
+<section id="about" class="section">
+  <div class="container split">
+    <h2>About me</h2>
+    <div class="about">
+      <img
+        src="{% static 'image/amol-pomaji-448.webp' %}"
+        srcset="{% static 'image/amol-pomaji-448.webp' %} 448w, {% static 'image/amol-pomaji-896.webp' %} 896w"
+        sizes="260px"
+        width="896" height="1152" loading="lazy" alt="Portrait of {{ site.name }}">
+      <div class="prose">
+        <p>
+          I am a backend developer based in Mumbai. I work mainly with Python, Django
+          and PostgreSQL, and I care about clean code, well-designed databases and APIs
+          that stay easy to maintain.
+        </p>
+        <p>
+          I started in enterprise development with Mendix and PowerApps. That taught me
+          to understand the business process first, before deciding how to build it. When
+          a low-code platform failed at my last company, I moved its core applications to
+          Django so that the business could keep running.
+        </p>
+        <p>
+          My interests are REST APIs, access control, multi-tenant applications and
+          backend automation. I am looking for a Python and Django role where I can take
+          ownership of production systems, and for clients who need a dependable backend
+          developer.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

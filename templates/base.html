@@ -1,0 +1,38 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{% block title %}{{ site.name }} | {{ site.job_title }}, {{ site.tagline }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+    <meta name="author" content="{{ site.name }}">
+    <link rel="canonical" href="{{ site.canonical }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:title" content="{% block og_title %}{{ site.name }} | {{ site.job_title }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ site.description }}{% endblock %}">
+    <meta property="og:url" content="{{ site.canonical }}">
+    <meta property="og:image" content="{{ site.url }}{% static 'image/social-preview.png' %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ site.name }}, {{ site.job_title }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="{% static 'image/favicon-32.png' %}" sizes="32x32" type="image/png">
+    <link rel="icon" href="{% static 'image/favicon.svg' %}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{% static 'image/apple-touch-icon.png' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {# Runs before the first paint, so that a saved theme does not flash. #}
+    <script src="{% static 'js/theme.js' %}"></script>
+    <script src="{% static 'js/script.js' %}" defer></script>
+    {% block head %}{% endblock %}
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% include "portfolio/partials/header.html" %}
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+    {% include "portfolio/partials/footer.html" %}
+  </body>
+</html>

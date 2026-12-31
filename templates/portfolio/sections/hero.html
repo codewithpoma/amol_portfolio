@@ -1,0 +1,25 @@
+{% load static %}
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="hero-name"><strong>{{ site.name }}</strong><br>{{ site.job_title }}, {{ site.tagline }}</p>
+      <h1>Building scalable backend solutions with Python &amp; Django</h1>
+      <p class="lead">
+        I design and build secure web applications, REST APIs and the databases behind
+        them. I have more than three years of experience in software development, and I
+        am available for full-time roles and remote freelance projects.
+      </p>
+      <div class="actions">
+        <a class="button" href="#projects">View projects</a>
+        <a class="button button-quiet" href="#contact">Contact me</a>
+        <a class="button button-quiet" href="{% static 'docs/Amol_Pomaji_Resume.pdf' %}" download="Amol_Pomaji_Resume.pdf">Download resume</a>
+      </div>
+      <p class="hero-links">
+        <a href="{{ site.github_url }}" rel="me">GitHub</a>
+        <a href="{{ site.linkedin_url }}" rel="me">LinkedIn</a>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </p>
+    </div>
+    {% include "portfolio/partials/diagram_portal.html" with caption="From my work: how a request moves through the Resource Management Portal." %}
+  </div>
+</section>
