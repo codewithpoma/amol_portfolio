@@ -1,6 +1,6 @@
 # Deployment
 
-The project runs on any host that supports Python and WSGI. Nothing here needs a paid
+The project runs on any host that supports Python 3.11 or later and WSGI. Nothing here needs a paid
 service, apart from a domain name if you want your own.
 
 ## Before you update the site that is already live

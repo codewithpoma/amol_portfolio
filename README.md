@@ -5,7 +5,7 @@ It uses Django templates, plain CSS and a small amount of JavaScript, with no bu
 
 ## Run it locally
 
-You need Python 3.10 or later.
+You need Python 3.11 or later.
 
 ```bash
 git clone https://github.com/codewithpoma/amol_portfolio.git
